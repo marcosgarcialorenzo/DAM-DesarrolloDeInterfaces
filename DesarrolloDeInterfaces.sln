@@ -6,6 +6,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GestorDeTareasGrafico", "Ge
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EditorDeTexto", "EditorDeTexto\EditorDeTexto.csproj", "{7974C392-D843-473E-800F-F563F31A8778}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ListaDeTareas", "ListaDeTareas\ListaDeTareas.csproj", "{5E6BA8DF-7577-4595-9D38-ACCC57F9FD8A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -24,6 +26,10 @@ Global
 		{7974C392-D843-473E-800F-F563F31A8778}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7974C392-D843-473E-800F-F563F31A8778}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7974C392-D843-473E-800F-F563F31A8778}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5E6BA8DF-7577-4595-9D38-ACCC57F9FD8A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5E6BA8DF-7577-4595-9D38-ACCC57F9FD8A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5E6BA8DF-7577-4595-9D38-ACCC57F9FD8A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5E6BA8DF-7577-4595-9D38-ACCC57F9FD8A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 	EndGlobalSection
