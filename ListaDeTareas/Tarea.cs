@@ -7,9 +7,6 @@ class Tarea
 
     public override string ToString()
     {
-        // Devuelve un texto como:  [ ] Comprar pan   o   [X] Comprar pan
-        // TU TURNO: usa Completada para elegir entre "[ ]" y "[X]"
-        // pista: el operador ternario   condicion ? valorSiTrue : valorSiFalse
         return Completada ? $"[X] {Titulo}" : $"[ ] {Titulo}";
     }
 }

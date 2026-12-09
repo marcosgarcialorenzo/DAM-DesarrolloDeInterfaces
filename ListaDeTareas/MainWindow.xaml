@@ -6,7 +6,22 @@
         xmlns:local="clr-namespace:ListaDeTareas"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid>
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
 
+        <!-- Fila 0: escribir y añadir -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,10">
+            <Button Content="Añadir" DockPanel.Dock="Right" Margin="10,0,0,0"
+                    Command="{Binding  AnadirCommand}" />
+            <Button Content="Eliminar" DockPanel.Dock="Right" Margin="10,0,0,0"
+                    Command="{Binding  EliminarCommand}" />
+            <TextBox Text="{Binding NuevoTitulo, UpdateSourceTrigger=PropertyChanged}" />
+        </DockPanel>
+
+        <!-- Fila 1: la lista -->
+        <ListBox Grid.Row="1" ItemsSource="{Binding Tareas}" SelectedItem="TareaSeleccionada" />
     </Grid>
 </Window>
