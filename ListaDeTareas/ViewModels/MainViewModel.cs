@@ -2,9 +2,11 @@
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using System.Collections.ObjectModel;
 using ListaDeTareas.Models;
 using ListaDeTareas.Repositories;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Windows.Data;
 
 partial class MainViewModel : ObservableObject
 {
@@ -12,14 +14,28 @@ partial class MainViewModel : ObservableObject
 
     public ObservableCollection<Tarea> Tareas { get; }
 
+    public ICollectionView TareasAgrupadas { get; }
+
     public MainViewModel(ITareasRepository repositorio)
     {
         _repositorio = repositorio;
         Tareas = new ObservableCollection<Tarea>(_repositorio.ObtenerTareas());
+
+        TareasAgrupadas = CollectionViewSource.GetDefaultView(Tareas);
+        // El agrupado ignora mayúsculas: "casa" y "Casa" van al mismo grupo
+        TareasAgrupadas.GroupDescriptions.Add(
+            new PropertyGroupDescription(nameof(Tarea.Categoria), null, StringComparison.OrdinalIgnoreCase));
+        TareasAgrupadas.SortDescriptions.Add(
+            new SortDescription(nameof(Tarea.Categoria), ListSortDirection.Ascending));
     }
 
     [ObservableProperty] private string _nuevoTitulo = "";
+    [ObservableProperty] private string _nuevaCategoria = "";
     [ObservableProperty] private Tarea? _tareaSeleccionada;
+
+    // Si no se escribe nada, la categoría es "General"
+    private string CategoriaNormalizada =>
+        string.IsNullOrWhiteSpace(NuevaCategoria) ? "General" : NuevaCategoria.Trim();
 
     [RelayCommand]
     private void Anadir()
@@ -28,10 +44,11 @@ partial class MainViewModel : ObservableObject
         {
             return;
         }
-        var tarea = new Tarea { Titulo = NuevoTitulo };   // 1) la guardo en una variable
-        _repositorio.GuardarTarea(tarea);                 // 2) al repositorio
-        Tareas.Add(tarea);                                // 3) a la lista de la pantalla
+        var tarea = new Tarea { Titulo = NuevoTitulo, Categoria = CategoriaNormalizada };
+        _repositorio.GuardarTarea(tarea);
+        Tareas.Add(tarea);
         NuevoTitulo = "";
+        NuevaCategoria = "";
     }
 
     [RelayCommand]
@@ -56,7 +73,8 @@ partial class MainViewModel : ObservableObject
         var nuevaTarea = new Tarea
         {
             Titulo = TareaSeleccionada.Titulo,
-            Completada = !TareaSeleccionada.Completada
+            Completada = !TareaSeleccionada.Completada,
+            Categoria = TareaSeleccionada.Categoria
         };
         _repositorio.ActualizarTarea(TareaSeleccionada, nuevaTarea);
         Tareas[posicion] = nuevaTarea;
@@ -68,10 +86,12 @@ partial class MainViewModel : ObservableObject
         if (value != null)
         {
             NuevoTitulo = value.Titulo;
+            NuevaCategoria = value.Categoria;
         }
         else
         {
             NuevoTitulo = "";
+            NuevaCategoria = "";
         }
     }
 
@@ -86,7 +106,8 @@ partial class MainViewModel : ObservableObject
         var nuevaTarea = new Tarea
         {
             Titulo = NuevoTitulo,
-            Completada = TareaSeleccionada.Completada
+            Completada = TareaSeleccionada.Completada,
+            Categoria = CategoriaNormalizada
         };
         _repositorio.ActualizarTarea(TareaSeleccionada, nuevaTarea);
         Tareas[posicion] = nuevaTarea;

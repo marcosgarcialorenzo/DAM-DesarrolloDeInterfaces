@@ -3,34 +3,49 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:ListaDeTareas"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Lista de tareas" Height="450" Width="800">
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- Fila 0: escribir y añadir -->
+        <!-- Fila 0: título, categoría y botones -->
         <DockPanel Grid.Row="0" Margin="0,0,0,10">
             <Button Content="Añadir" DockPanel.Dock="Right" Margin="10,0,0,0"
-                    Command="{Binding  AnadirCommand}" />
+                    Command="{Binding AnadirCommand}" />
             <Button Content="Eliminar" DockPanel.Dock="Right" Margin="10,0,0,0"
-                    Command="{Binding  EliminarCommand}" />
+                    Command="{Binding EliminarCommand}" />
             <Button Content="Completar / Pendiente" DockPanel.Dock="Right" Margin="10,0,0,0"
                     Command="{Binding AlternarCompletadaCommand}" />
             <Button Content="Modificar" DockPanel.Dock="Right" Margin="10,0,0,0"
                     Command="{Binding ModificarCommand}" />
+            <TextBox DockPanel.Dock="Right" Margin="10,0,0,0" Width="120"
+                     ToolTip="Categoría (vacío = General)"
+                     Text="{Binding NuevaCategoria, UpdateSourceTrigger=PropertyChanged}" />
             <TextBox Text="{Binding NuevoTitulo, UpdateSourceTrigger=PropertyChanged}" />
         </DockPanel>
 
-        <!-- Fila 1: la lista -->
-        <ListBox Grid.Row="1" ItemsSource="{Binding Tareas}"
+        <!-- Fila 1: lista agrupada por categoría -->
+        <ListBox Grid.Row="1"
+                 ItemsSource="{Binding TareasAgrupadas}"
                  SelectedItem="{Binding TareaSeleccionada}">
+            <ListBox.GroupStyle>
+                <GroupStyle>
+                    <GroupStyle.HeaderTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}"
+                                       FontWeight="Bold" FontSize="14"
+                                       Margin="0,8,0,2" />
+                        </DataTemplate>
+                    </GroupStyle.HeaderTemplate>
+                </GroupStyle>
+            </ListBox.GroupStyle>
+
             <ListBox.ItemTemplate>
                 <DataTemplate>
-                    <TextBlock Text="{Binding Titulo}">
+                    <TextBlock Text="{Binding Titulo}" Margin="10,0,0,0">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
                                 <Style.Triggers>
