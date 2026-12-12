@@ -1,8 +1,9 @@
-﻿namespace ListaDeTareas;
+﻿namespace ListaDeTareas.ViewModels;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
+using ListaDeTareas.Models;
 
 partial class MainViewModel : ObservableObject
 {

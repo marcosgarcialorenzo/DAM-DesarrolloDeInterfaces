@@ -1,4 +1,4 @@
-﻿namespace ListaDeTareas;
+﻿namespace ListaDeTareas.Models;
 
 class Tarea
 {
