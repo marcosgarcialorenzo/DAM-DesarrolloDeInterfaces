@@ -52,9 +52,6 @@ partial class MainViewModel : ObservableObject
 
     partial void OnTareaSeleccionadaChanged(Tarea? value)
     {
-        // TU TURNO
-        // Si value no es null → NuevoTitulo = el título de esa tarea
-        // Si es null          → NuevoTitulo = ""
         if (value != null)
         {
             NuevoTitulo = value.Titulo;
