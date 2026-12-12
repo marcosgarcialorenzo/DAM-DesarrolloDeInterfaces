@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using ListaDeTareas.ViewModels;
+using ListaDeTareas.Repositories;
 
 namespace ListaDeTareas.Views;
 
@@ -11,6 +12,6 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        DataContext = new MainViewModel();
+        DataContext = new MainViewModel(new TareasRepository());
     }
 }

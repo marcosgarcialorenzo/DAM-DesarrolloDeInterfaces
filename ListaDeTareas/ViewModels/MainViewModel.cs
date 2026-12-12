@@ -4,10 +4,19 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using ListaDeTareas.Models;
+using ListaDeTareas.Repositories;
 
 partial class MainViewModel : ObservableObject
 {
-    public ObservableCollection<Tarea> Tareas { get; } = new();
+    private readonly ITareasRepository _repositorio;
+
+    public ObservableCollection<Tarea> Tareas { get; }
+
+    public MainViewModel(ITareasRepository repositorio)
+    {
+        _repositorio = repositorio;
+        Tareas = new ObservableCollection<Tarea>(_repositorio.ObtenerTareas());
+    }
 
     [ObservableProperty] private string _nuevoTitulo = "";
     [ObservableProperty] private Tarea? _tareaSeleccionada;
@@ -19,7 +28,9 @@ partial class MainViewModel : ObservableObject
         {
             return;
         }
-        Tareas.Add(new Tarea { Titulo = NuevoTitulo });
+        var tarea = new Tarea { Titulo = NuevoTitulo };   // 1) la guardo en una variable
+        _repositorio.GuardarTarea(tarea);                 // 2) al repositorio
+        Tareas.Add(tarea);                                // 3) a la lista de la pantalla
         NuevoTitulo = "";
     }
 
@@ -30,7 +41,7 @@ partial class MainViewModel : ObservableObject
         {
             return;
         }
-
+        _repositorio.EliminarTarea(TareaSeleccionada);
         Tareas.Remove(TareaSeleccionada);
     }
 
@@ -47,6 +58,7 @@ partial class MainViewModel : ObservableObject
             Titulo = TareaSeleccionada.Titulo,
             Completada = !TareaSeleccionada.Completada
         };
+        _repositorio.ActualizarTarea(TareaSeleccionada, nuevaTarea);
         Tareas[posicion] = nuevaTarea;
         TareaSeleccionada = nuevaTarea;
     }
@@ -76,6 +88,7 @@ partial class MainViewModel : ObservableObject
             Titulo = NuevoTitulo,
             Completada = TareaSeleccionada.Completada
         };
+        _repositorio.ActualizarTarea(TareaSeleccionada, nuevaTarea);
         Tareas[posicion] = nuevaTarea;
         TareaSeleccionada = nuevaTarea;
     }
