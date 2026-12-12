@@ -20,6 +20,8 @@
                     Command="{Binding  EliminarCommand}" />
             <Button Content="Completar / Pendiente" DockPanel.Dock="Right" Margin="10,0,0,0"
                     Command="{Binding AlternarCompletadaCommand}" />
+            <Button Content="Modificar" DockPanel.Dock="Right" Margin="10,0,0,0"
+                    Command="{Binding ModificarCommand}" />
             <TextBox Text="{Binding NuevoTitulo, UpdateSourceTrigger=PropertyChanged}" />
         </DockPanel>
 

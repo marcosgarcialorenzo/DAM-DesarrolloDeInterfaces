@@ -49,4 +49,36 @@ partial class MainViewModel : ObservableObject
         Tareas[posicion] = nuevaTarea;
         TareaSeleccionada = nuevaTarea;
     }
+
+    partial void OnTareaSeleccionadaChanged(Tarea? value)
+    {
+        // TU TURNO
+        // Si value no es null → NuevoTitulo = el título de esa tarea
+        // Si es null          → NuevoTitulo = ""
+        if (value != null)
+        {
+            NuevoTitulo = value.Titulo;
+        }
+        else
+        {
+            NuevoTitulo = "";
+        }
+    }
+
+    [RelayCommand]
+    private void Modificar()
+    {
+        if (TareaSeleccionada == null || string.IsNullOrWhiteSpace(NuevoTitulo))
+        {
+            return;
+        }
+        var posicion = Tareas.IndexOf(TareaSeleccionada);
+        var nuevaTarea = new Tarea
+        {
+            Titulo = NuevoTitulo,
+            Completada = TareaSeleccionada.Completada
+        };
+        Tareas[posicion] = nuevaTarea;
+        TareaSeleccionada = nuevaTarea;
+    }
 }
