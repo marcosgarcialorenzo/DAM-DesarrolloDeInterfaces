@@ -18,10 +18,12 @@
                     Command="{Binding  AnadirCommand}" />
             <Button Content="Eliminar" DockPanel.Dock="Right" Margin="10,0,0,0"
                     Command="{Binding  EliminarCommand}" />
+            <Button Content="Completar / Pendiente" DockPanel.Dock="Right" Margin="10,0,0,0"
+                    Command="{Binding AlternarCompletadaCommand}" />
             <TextBox Text="{Binding NuevoTitulo, UpdateSourceTrigger=PropertyChanged}" />
         </DockPanel>
 
         <!-- Fila 1: la lista -->
-        <ListBox Grid.Row="1" ItemsSource="{Binding Tareas}" SelectedItem="TareaSeleccionada" />
+        <ListBox Grid.Row="1" ItemsSource="{Binding Tareas}" SelectedItem="{Binding TareaSeleccionada}" />
     </Grid>
 </Window>

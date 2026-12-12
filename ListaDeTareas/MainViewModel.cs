@@ -32,4 +32,21 @@ partial class MainViewModel : ObservableObject
 
         Tareas.Remove(TareaSeleccionada);
     }
+
+    [RelayCommand]
+    private void AlternarCompletada()
+    {
+        if (TareaSeleccionada == null)
+        {
+            return;
+        }
+        var posicion = Tareas.IndexOf(TareaSeleccionada);
+        var nuevaTarea = new Tarea
+        {
+            Titulo = TareaSeleccionada.Titulo,
+            Completada = !TareaSeleccionada.Completada
+        };
+        Tareas[posicion] = nuevaTarea;
+        TareaSeleccionada = nuevaTarea;
+    }
 }
