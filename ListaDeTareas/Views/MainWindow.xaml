@@ -26,6 +26,23 @@
         </DockPanel>
 
         <!-- Fila 1: la lista -->
-        <ListBox Grid.Row="1" ItemsSource="{Binding Tareas}" SelectedItem="{Binding TareaSeleccionada}" />
+        <ListBox Grid.Row="1" ItemsSource="{Binding Tareas}"
+                 SelectedItem="{Binding TareaSeleccionada}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Titulo}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Completada}" Value="True">
+                                        <Setter Property="TextDecorations" Value="Strikethrough" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
     </Grid>
 </Window>
