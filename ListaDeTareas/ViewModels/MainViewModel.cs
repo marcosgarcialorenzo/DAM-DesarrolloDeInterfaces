@@ -20,9 +20,7 @@ partial class MainViewModel : ObservableObject
     {
         _repositorio = repositorio;
         Tareas = new ObservableCollection<Tarea>(_repositorio.ObtenerTareas());
-
         TareasAgrupadas = CollectionViewSource.GetDefaultView(Tareas);
-        // El agrupado ignora mayúsculas: "casa" y "Casa" van al mismo grupo
         TareasAgrupadas.GroupDescriptions.Add(
             new PropertyGroupDescription(nameof(Tarea.Categoria), null, StringComparison.OrdinalIgnoreCase));
         TareasAgrupadas.SortDescriptions.Add(
@@ -33,7 +31,6 @@ partial class MainViewModel : ObservableObject
     [ObservableProperty] private string _nuevaCategoria = "";
     [ObservableProperty] private Tarea? _tareaSeleccionada;
 
-    // Si no se escribe nada, la categoría es "General"
     private string CategoriaNormalizada =>
         string.IsNullOrWhiteSpace(NuevaCategoria) ? "General" : NuevaCategoria.Trim();
 
@@ -44,6 +41,7 @@ partial class MainViewModel : ObservableObject
         {
             return;
         }
+
         var tarea = new Tarea { Titulo = NuevoTitulo, Categoria = CategoriaNormalizada };
         _repositorio.GuardarTarea(tarea);
         Tareas.Add(tarea);
@@ -58,6 +56,7 @@ partial class MainViewModel : ObservableObject
         {
             return;
         }
+
         _repositorio.EliminarTarea(TareaSeleccionada);
         Tareas.Remove(TareaSeleccionada);
     }
@@ -69,6 +68,7 @@ partial class MainViewModel : ObservableObject
         {
             return;
         }
+
         var posicion = Tareas.IndexOf(TareaSeleccionada);
         var nuevaTarea = new Tarea
         {
@@ -102,6 +102,7 @@ partial class MainViewModel : ObservableObject
         {
             return;
         }
+
         var posicion = Tareas.IndexOf(TareaSeleccionada);
         var nuevaTarea = new Tarea
         {
