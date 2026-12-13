@@ -1,12 +1,39 @@
 ﻿<Window x:Class="CatalogoDeVideojuegos.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:CatalogoDeVideojuegos"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        xmlns:p="clr-namespace:CatalogoDeVideojuegos.Properties"
+        xmlns:c="clr-namespace:CatalogoDeVideojuegos.Controls"
+        Title="{x:Static p:Resources.Title}" Height="500" Width="800">
+    <Grid ColumnDefinitions="220 *">
 
+        <!-- Menú lateral -->
+        <Grid RowDefinitions="* Auto Auto">
+            <ListView Grid.Row="0"
+                      ItemsSource="{Binding Vistas}"
+                      SelectedItem="{Binding VistaActiva}"
+                      SelectionMode="Single">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="{DynamicResource SymbolThemeFontFamily}"
+                                       Text="{Binding Glyph}" Margin="0,0,12,0" />
+                            <TextBlock Text="{Binding Nombre}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <c:IconButton Grid.Row="1"
+                          Glyph="&#xE713;"
+                          Text="{x:Static p:Resources.Settings}"
+                          Command="{Binding IrASettingsCommand}" />
+            <c:IconButton Grid.Row="2"
+                          Glyph="&#xE7E8;"
+                          Text="{x:Static p:Resources.Exit}"
+                          Command="{Binding SalirCommand}" />
+        </Grid>
+
+        <!-- Vista activa -->
+        <ContentControl Grid.Column="1" Content="{Binding VistaActiva.ViewModel}" />
     </Grid>
 </Window>

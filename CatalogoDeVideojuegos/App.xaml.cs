@@ -1,12 +1,17 @@
-﻿using System.Configuration;
-using System.Data;
-using System.Windows;
+﻿using System.Windows;
 
 namespace CatalogoDeVideojuegos;
 
-/// <summary>
-/// Interaction logic for App.xaml
-/// </summary>
 public partial class App : Application
 {
+    // Los textos de x:Static no se actualizan solos, así que
+    // para cambiar de idioma se crea una ventana nueva y se cierra la vieja.
+    public static void RecargarVentana(bool irASettings)
+    {
+        var vieja = Current.MainWindow;
+        var nueva = new MainWindow(irASettings);
+        Current.MainWindow = nueva;
+        nueva.Show();
+        vieja.Close();
+    }
 }
