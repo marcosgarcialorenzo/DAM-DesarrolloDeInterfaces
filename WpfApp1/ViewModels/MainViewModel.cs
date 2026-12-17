@@ -5,14 +5,8 @@ using WpfApp1.Services;
 
 namespace WpfApp1.ViewModels;
 
-internal partial class MainViewModel : ObservableObject
+public partial class MainViewModel(CosaService cosaService) : ObservableObject
 {
 
     [ObservableProperty] private List<Cosa> _cosas;
-
-    public MainViewModel()
-    {
-        var repository = new CosaRepository();
-        _cosas = repository.GetAll();
-    }
 }
