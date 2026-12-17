@@ -10,6 +10,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ListaDeTareas", "ListaDeTar
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CatalogoDeVideojuegos", "CatalogoDeVideojuegos\CatalogoDeVideojuegos.csproj", "{4565C4B3-61EA-4DD0-8D86-1BFD7EBF8DEC}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WpfApp1", "WpfApp1\WpfApp1.csproj", "{C971DA05-61AD-4A78-9487-A2CEA8E6EFF7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -36,6 +38,10 @@ Global
 		{4565C4B3-61EA-4DD0-8D86-1BFD7EBF8DEC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4565C4B3-61EA-4DD0-8D86-1BFD7EBF8DEC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4565C4B3-61EA-4DD0-8D86-1BFD7EBF8DEC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C971DA05-61AD-4A78-9487-A2CEA8E6EFF7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C971DA05-61AD-4A78-9487-A2CEA8E6EFF7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C971DA05-61AD-4A78-9487-A2CEA8E6EFF7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C971DA05-61AD-4A78-9487-A2CEA8E6EFF7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 	EndGlobalSection
